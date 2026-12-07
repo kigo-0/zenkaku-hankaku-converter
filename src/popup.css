@@ -1,0 +1,218 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --fg: #1f2937;
+  --muted: #6b7280;
+  --border: #d1d5db;
+  --panel: #f9fafb;
+  --accent: #2563eb;
+  --accent-fg: #ffffff;
+  --badge-bg: #dcfce7;
+  --badge-fg: #166534;
+  font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  font-size: 13px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1f2023;
+    --fg: #e5e7eb;
+    --muted: #9ca3af;
+    --border: #3f4147;
+    --panel: #2a2b2f;
+    --accent: #60a5fa;
+    --accent-fg: #0b1220;
+    --badge-bg: #14532d;
+    --badge-fg: #bbf7d0;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 560px;
+  margin: 0;
+  padding: 12px 14px 10px;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body.in-tab {
+  width: auto;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.badge {
+  font-size: 11px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+  cursor: help;
+}
+
+.link-button {
+  margin-left: auto;
+}
+
+button {
+  font: inherit;
+  font-size: 12px;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+button:focus-visible,
+textarea:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: 0 0 10px;
+  padding: 6px 10px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.options legend {
+  padding: 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.category {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.category input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.option-buttons {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.panel-head label {
+  font-weight: 600;
+}
+
+.panel-head label strong {
+  color: var(--accent);
+}
+
+.panel-head button {
+  margin-left: auto;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+textarea {
+  width: 100%;
+  height: 96px;
+  resize: vertical;
+  padding: 6px 8px;
+  font: 14px/1.5 "BIZ UDGothic", "MS Gothic", "Osaka-Mono", ui-monospace, monospace;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+textarea[readonly] {
+  background: var(--panel);
+}
+
+.in-tab textarea {
+  height: 200px;
+}
+
+.in-tab .results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.status {
+  position: fixed;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.status.visible {
+  opacity: 1;
+}

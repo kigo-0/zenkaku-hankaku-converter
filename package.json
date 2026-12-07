@@ -1,0 +1,10 @@
+{
+  "name": "zenkaku-hankaku-converter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ローカルで動く全角・半角変換ブラウザ拡張機能",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/"
+  }
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>全角半角変換</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <h1>全角半角変換</h1>
+    <span class="badge" title="入力した文字はこのブラウザの中だけで変換され、外部へ送信されません">ローカル処理</span>
+    <button type="button" id="open-tab" class="link-button" title="大きな画面で開く">別タブで開く</button>
+  </header>
+
+  <fieldset class="options">
+    <legend>変換する文字の種類</legend>
+    <div id="categories" class="categories"></div>
+    <div class="option-buttons">
+      <button type="button" id="select-all">すべて選択</button>
+      <button type="button" id="clear-all">すべて解除</button>
+    </div>
+  </fieldset>
+
+  <section class="panel">
+    <div class="panel-head">
+      <label for="input">変換対象のテキスト</label>
+      <span class="meta" id="input-length"></span>
+      <button type="button" id="clear-input">クリア</button>
+    </div>
+    <textarea id="input" spellcheck="false" placeholder="ここに文字を入力または貼り付け" autofocus></textarea>
+  </section>
+
+  <div class="results">
+    <section class="panel">
+      <div class="panel-head">
+        <label for="output-full"><strong>全角</strong>への変換結果</label>
+        <span class="meta" id="count-full"></span>
+        <button type="button" class="copy" data-target="output-full">コピー</button>
+      </div>
+      <textarea id="output-full" readonly spellcheck="false"></textarea>
+    </section>
+    <section class="panel">
+      <div class="panel-head">
+        <label for="output-half"><strong>半角</strong>への変換結果</label>
+        <span class="meta" id="count-half"></span>
+        <button type="button" class="copy" data-target="output-half">コピー</button>
+      </div>
+      <textarea id="output-half" readonly spellcheck="false"></textarea>
+    </section>
+  </div>
+
+  <p class="hint">ページ上の文字は、選択して右クリック →「全角半角変換」からも変換できます。</p>
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+
+  <script src="converter.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
